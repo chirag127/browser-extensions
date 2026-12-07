@@ -20,6 +20,9 @@ Healthy output (verified 2026-12-07):
 
 ```text
 README.md
+okf/architecture.md
+okf/commands.md
+okf/index.md
 ```
 
 ## Show history
@@ -28,4 +31,4 @@ README.md
 git log --oneline
 ```
 
-Healthy output shows the initial commit, for example `42eed0b Initial commit`.
+Healthy output lists the commits newest first. On 2026-12-07 it was `7d428de docs: README and OKF bundle` followed by `42eed0b Initial commit`.
