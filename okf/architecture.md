@@ -8,10 +8,10 @@ verified: 2026-12-07
 
 # Architecture
 
-The repository has two commits, `42eed0b Initial commit` and `7d428de docs: README and OKF bundle`. It tracks `README.md`, `okf/architecture.md`, `okf/commands.md` and `okf/index.md`.
+[VERIFIED 2026-12-07] The history contains only `42eed0b Initial commit` and later `docs:` commits. It tracks `README.md`, `okf/architecture.md`, `okf/commands.md` and `okf/index.md`.
 
 - No `manifest.json`, `package.json`, source, tests or scripts exist.
-- The GitHub repo has no description or topics and is not archived.
+- [VERIFIED 2026-12-07] The GitHub repo has no description or topics and is not archived.
 - The name suggests it will hold browser extensions. [GUESS]
 
 Update this note when the first extension lands.

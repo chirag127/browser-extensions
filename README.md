@@ -4,7 +4,7 @@ A placeholder repository for browser extensions.
 
 ## Status
 
-The repository has two commits, `42eed0b Initial commit` and `7d428de docs: README and OKF bundle`. It holds only this README and an `okf/` knowledge bundle: no source code, manifest, package file, tests or scripts yet.
+[VERIFIED 2026-12-07] The history contains only an initial commit and documentation commits. The repository holds only this README and an `okf/` knowledge bundle: no source code, manifest, package file, tests or scripts yet.
 
 ## Install, run and test
 

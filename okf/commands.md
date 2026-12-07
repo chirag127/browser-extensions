@@ -31,4 +31,4 @@ okf/index.md
 git log --oneline
 ```
 
-Healthy output lists the commits newest first. On 2026-12-07 it was `7d428de docs: README and OKF bundle` followed by `42eed0b Initial commit`.
+Healthy output lists the commits newest first: `docs:` commits above `42eed0b Initial commit` (verified 2026-12-07).
