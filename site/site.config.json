@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/chirag127/project-pages/main/schema/site.config.schema.json",
+  "site": {
+    "title": "Browser extensions",
+    "description": "Home for browser extensions by chirag127. No extension has been published here yet.",
+    "url": "https://browser-extensions.pages.dev",
+    "repoUrl": "https://github.com/chirag127/browser-extensions"
+  },
+  "projects": [
+    {
+      "slug": "browser-extensions",
+      "name": "Browser extensions",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/browser-extensions",
+      "summary": "A placeholder repository for browser extensions. It holds no extension code, manifest or release yet.",
+      "license": "needs review",
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/browser-extensions/issues",
+        "dataCollected": "needs review",
+        "dataStored": "needs review",
+        "dataSent": "needs review",
+        "retention": "needs review",
+        "permissions": "needs review",
+        "notes": "The repository has no extension code or manifest yet (checked 2026-12-09). Fill these fields from the real manifest and source when the first extension lands."
+      }
+    }
+  ]
+}
