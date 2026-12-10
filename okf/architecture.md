@@ -1,17 +1,29 @@
 ---
 type: Architecture
-description: The repository is an empty placeholder with no code yet.
-tags: [browser-extensions, architecture]
-generated: { by: claude-code, at: 2026-12-07 }
-verified: 2026-12-07
+description: The browser-extensions umbrella repo holds the combined project site and the extension repos as submodules.
+tags: [browser-extensions, architecture, site]
+generated: { by: claude-code, at: 2026-12-10 }
+verified: 2026-12-10
 ---
 
 # Architecture
 
-[VERIFIED 2026-12-07] The history contains only `42eed0b Initial commit` and later `docs:` commits. It tracks `README.md`, `okf/architecture.md`, `okf/commands.md` and `okf/index.md`.
+[VERIFIED 2026-12-10] The repo holds no extension code of its own. It holds:
 
-- No `manifest.json`, `package.json`, source, tests or scripts exist.
-- [VERIFIED 2026-12-07] The GitHub repo has no description or topics and is not archived.
-- The name suggests it will hold browser extensions. [GUESS]
+- `site/site.config.json`: the project-pages config for 3 extensions (BookmarkMind, YouTube AI Navigator, VoxBridge).
+- `site/screenshots/bookmark-mind/`: 5 screenshots taken from `docs/cws-assets/` in bookmark-mind-bs-ext commit `e055f1c`.
+- `docs/<slug>/`: extra guide pages, read through each project's `docsDir`.
+- `extensions/<repo>`: submodules. The site reads each manifest, README, file list and commit dates from them.
+- `.github/workflows/site.yml`: calls `chirag127/project-pages/.github/workflows/deploy-site.yml@main` with `submodules: "true"`.
 
-Update this note when the first extension lands.
+## Pinned submodules
+
+- bookmark-mind-bs-ext is pinned to `e055f1c` (2026-08-13), the last commit on `main` with the full source. Later commits removed the source (`a9d6216`).
+- youtube-ai-navigator-bs-ext is pinned to `d10d6b7` (2026-08-13), for the same reason (source removed in `022f7d3`).
+- VoxBridge-bs-ext follows `main`. It is documentation only.
+
+When an extension's source is restored on its `main`, move the submodule to that commit and recheck the privacy data.
+
+## Facts that come from code
+
+Privacy, permissions and feature text in `site.config.json` and `docs/` were checked against the pinned source on 2026-12-10. Notable findings: BookmarkMind declares `activeTab` and `notifications` without using them, and fetches every bookmarked URL for its title. YouTube AI Navigator declares `cookies` without using it, and its Auto-Like switch writes a different storage key than the content script reads.

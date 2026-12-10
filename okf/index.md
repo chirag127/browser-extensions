@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: browser-extensions knowledge
-description: Knowledge bundle for the browser-extensions placeholder repository.
+description: Knowledge bundle for the browser-extensions umbrella repository and its project site.
 ---
 
 # browser-extensions knowledge
@@ -16,5 +16,5 @@ Repository-local durable knowledge lives in this plain Markdown bundle.
 
 ## Topics
 
-- [Architecture](architecture.md): current state of the repository (empty placeholder).
-- [Commands](commands.md): the only commands that apply today.
+- [Architecture](architecture.md): what the repo holds: the site config, docs and extension submodules.
+- [Commands](commands.md): site build and deploy commands.

@@ -1,13 +1,14 @@
 # Build the project site with chirag127/project-pages and deploy it to Cloudflare Pages.
-# The site is served at https://browser-extensions.pages.dev.
+# The site is served at https://browser-extensions-buj.pages.dev.
 name: Deploy project site
 
 on:
   push:
     branches: [main]
     paths:
-      - site/site.config.json
+      - site/**
       - docs/**
+      - extensions/**
       - CHANGELOG.md
       - .github/workflows/site.yml
   workflow_dispatch:
@@ -23,6 +24,8 @@ jobs:
       project-name: browser-extensions
       config: site/site.config.json
       production-branch: main
+      # The extension pages read each manifest, README and file list from its submodule.
+      submodules: "true"
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

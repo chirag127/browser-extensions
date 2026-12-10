@@ -1,34 +1,35 @@
 ---
 type: Reference
-description: Commands that apply to the repository in its current empty state.
+description: Commands for the browser-extensions umbrella repo and their healthy output.
 tags: [browser-extensions, commands]
-generated: { by: claude-code, at: 2026-12-07 }
-verified: 2026-12-07
+generated: { by: claude-code, at: 2026-12-10 }
+verified: 2026-12-10
 ---
 
 # Commands
 
-There are no build, run or test commands. Only Git applies.
-
-## List tracked files
+## Get the submodules
 
 ```sh
-git ls-files
+git submodule update --init
 ```
 
-Healthy output (verified 2026-12-07):
+Healthy output: three submodules under `extensions/`, at `e055f1c`, `d10d6b7` and the VoxBridge `main` commit.
 
-```text
-README.md
-okf/architecture.md
-okf/commands.md
-okf/index.md
-```
+## Build the site
 
-## Show history
+Run from a project-pages checkout (`npm ci` first):
 
 ```sh
-git log --oneline
+node bin/build-site.ts --repo ../browser-extensions --config ../browser-extensions/site/site.config.json --out dist --strict-links
 ```
 
-Healthy output lists the commits newest first: `docs:` commits above `42eed0b Initial commit` (verified 2026-12-07).
+Healthy output (verified 2026-12-10): `All internal links are valid.`, then `Built 3 projects, 48 project pages`. Set `GITHUB_TOKEN` to add GitHub releases and open issues.
+
+## Deploy
+
+```sh
+gh workflow run site.yml -R chirag127/browser-extensions
+```
+
+Pushes to `main` that touch `site/`, `docs/`, `extensions/` or the workflow also deploy.

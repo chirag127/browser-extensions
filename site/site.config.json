@@ -2,27 +2,386 @@
   "$schema": "https://raw.githubusercontent.com/chirag127/project-pages/main/schema/site.config.schema.json",
   "site": {
     "title": "Browser extensions",
-    "description": "Home for browser extensions by chirag127. No extension has been published here yet.",
+    "description": "Browser extensions by chirag127: what each one does, how to install it, what it may access and what it does with your data. None of them is in a browser store yet.",
     "url": "https://browser-extensions-buj.pages.dev",
     "repoUrl": "https://github.com/chirag127/browser-extensions"
   },
   "projects": [
     {
-      "slug": "browser-extensions",
-      "name": "Browser extensions",
+      "slug": "bookmark-mind",
+      "name": "BookmarkMind",
       "type": "extension",
-      "repoUrl": "https://github.com/chirag127/browser-extensions",
-      "summary": "A placeholder repository for browser extensions. It holds no extension code, manifest or release yet.",
-      "license": "needs review",
+      "repoUrl": "https://github.com/chirag127/bookmark-mind-bs-ext",
+      "summary": "A Manifest V3 browser extension that sorts your bookmarks into folders with an OpenAI-compatible LLM. You bring your own API key for one of 13 built-in providers or any custom endpoint. The extension has no server of its own.",
+      "path": "extensions/bookmark-mind-bs-ext",
+      "license": "MIT",
+      "install": {
+        "url": "https://github.com/chirag127/bookmark-mind-bs-ext/releases/download/prerelease/bookmarkmind-v1.2.0.zip",
+        "notes": "The Download button gets the prerelease ZIP of version 1.2.0 from GitHub Releases (built 2026-07-12). Unzip it and select the unzipped folder with Load unpacked. The main branch of the repository has no source files right now. After you clone it, run: git checkout e055f1c. That commit holds the full source, with the extension folder."
+      },
+      "screenshots": [
+        {
+          "src": "site/screenshots/bookmark-mind/screenshot-1-providers.png",
+          "alt": "The BookmarkMind options page with a list of AI providers, each with Models, Test and Remove buttons",
+          "caption": "AI providers. Drag the cards to set the fallback order."
+        },
+        {
+          "src": "site/screenshots/bookmark-mind/screenshot-2-add-provider.png",
+          "alt": "The Add Provider dialog with Groq picked and an API key field",
+          "caption": "Add a built-in provider and paste its API key."
+        },
+        {
+          "src": "site/screenshots/bookmark-mind/screenshot-3-custom-provider.png",
+          "alt": "The Add Custom Provider dialog with fields for ID, display name, base URL, default model, auth scheme and API key",
+          "caption": "Add any OpenAI-compatible endpoint as a custom provider."
+        },
+        {
+          "src": "site/screenshots/bookmark-mind/screenshot-4-categorize.png",
+          "alt": "The BookmarkMind popup during a run, with a progress bar and the latest sorted bookmarks",
+          "caption": "A run in progress. Bookmarks are sorted in batches."
+        },
+        {
+          "src": "site/screenshots/bookmark-mind/screenshot-5-before-after.png",
+          "alt": "A flat bookmark list next to the same bookmarks sorted into nested folders such as Tools, File Tools and Cloud Storage",
+          "caption": "Before and after: folders grouped by what each site does."
+        }
+      ],
+      "docsDir": "docs/bookmark-mind",
       "legal": {
-        "lastUpdated": "2026-12-09",
-        "contact": "https://github.com/chirag127/browser-extensions/issues",
-        "dataCollected": "needs review",
-        "dataStored": "needs review",
-        "dataSent": "needs review",
-        "retention": "needs review",
-        "permissions": "needs review",
-        "notes": "The repository has no extension code or manifest yet (checked 2026-12-09). Fill these fields from the real manifest and source when the first extension lands."
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/bookmark-mind-bs-ext/issues",
+        "dataCollected": [
+          {
+            "data": "Your bookmark tree: titles, URLs and folders",
+            "purpose": "To sort your bookmarks into folders and to undo a run."
+          },
+          {
+            "data": "The URL and title of every open tab",
+            "purpose": "To replace a stale bookmark title with the title of a matching open tab."
+          },
+          {
+            "data": "The page title of each bookmarked page, read from the page itself",
+            "purpose": "To replace stale bookmark titles before sorting."
+          },
+          {
+            "data": "The API keys and provider settings you enter",
+            "purpose": "To call the LLM providers you choose."
+          },
+          {
+            "data": "Bookmarks you move by hand",
+            "purpose": "To learn from your corrections."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Your API keys, encrypted with AES-GCM",
+            "location": "The extension's sync storage (chrome.storage.sync). Your browser vendor syncs it across your signed-in devices."
+          },
+          {
+            "data": "Provider order, custom providers (without keys), model picks and settings",
+            "location": "The extension's sync storage (chrome.storage.sync)"
+          },
+          {
+            "data": "The key-store salt and nonce, the state of a running sort, snapshots of your whole bookmark tree, learning data, the model list cache, analytics and performance history, and the last 10 sorting errors",
+            "location": "The extension's local storage on your device (chrome.storage.local)"
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "The title and URL of each bookmark in a batch, a sample of up to 150 bookmarks (title and host name), up to 30 existing folder paths, and your API key for that provider",
+            "recipient": "The LLM providers you set up: Groq, Cerebras, Google Gemini, OpenRouter, Mistral, Hugging Face, Novita, DeepSeek, OpenAI or a custom URL. LM Studio, Ollama, LiteLLM and OmniRoute run on your own machine.",
+            "purpose": "To pick a folder, and sometimes a better title, for each bookmark."
+          },
+          {
+            "data": "A test request with your API key",
+            "recipient": "api.cerebras.ai or api.groq.com",
+            "purpose": "To test a Cerebras or Groq key from the settings page."
+          },
+          {
+            "data": "A plain GET request to each bookmarked URL (5 second timeout, redirects followed)",
+            "recipient": "Each bookmarked website",
+            "purpose": "To read the live page title. No setting turns this off."
+          }
+        ],
+        "retention": "Data stays in the extension's storage until you delete it or remove the extension. Limits in the code: up to 1,000 learned corrections, the number of snapshots you choose (5 by default), a 24-hour model list cache and the last 10 sorting errors. Data sent to an LLM provider is kept under that provider's own policy.",
+        "permissions": [
+          {
+            "name": "bookmarks",
+            "reason": "Reads the bookmark tree, creates folders, moves and renames bookmarks, restores snapshots, and notices bookmarks you move by hand."
+          },
+          {
+            "name": "storage",
+            "reason": "Saves encrypted API keys, provider settings, preferences, run state, snapshots, learning and analytics data."
+          },
+          {
+            "name": "tabs",
+            "reason": "Reads the titles of open tabs to replace stale bookmark titles for matching URLs."
+          },
+          {
+            "name": "activeTab",
+            "reason": "Declared in the manifest, but no code in the source uses it."
+          },
+          {
+            "name": "notifications",
+            "reason": "Declared in the manifest, but the source has no notifications call."
+          },
+          {
+            "name": "alarms",
+            "reason": "Runs the batch loop, so a long sort goes on after the browser restarts the service worker."
+          },
+          {
+            "name": "<all_urls>",
+            "reason": "Calls any OpenAI-compatible endpoint you add, and fetches bookmarked pages to read their titles."
+          }
+        ],
+        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json and the source in commit e055f1c, because the current main branch holds only documentation. The source has no analytics, ads or tracking code, and the extension has no server of its own."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "Sorts bookmarks with an LLM",
+            "description": "Reads your bookmark tree and sorts it into folders that the LLM suggests, in batches of 50 by default."
+          },
+          {
+            "title": "Folders by what a site does",
+            "description": "Groups by function, not by vendor, for example Tools > File Tools > Cloud Storage."
+          },
+          {
+            "title": "13 built-in providers",
+            "description": "Groq, Cerebras, Google Gemini, OpenRouter, Mistral, Hugging Face, Novita, DeepSeek and OpenAI, plus LM Studio, Ollama, LiteLLM and OmniRoute on your own machine."
+          },
+          {
+            "title": "Custom endpoints",
+            "description": "Add any OpenAI-compatible URL, with bearer, custom header or query parameter auth."
+          },
+          {
+            "title": "Provider fallback",
+            "description": "Providers are tried in your order. A provider that returns HTTP 429 is skipped for 5 minutes."
+          },
+          {
+            "title": "Encrypted API keys",
+            "description": "Keys are encrypted with AES-GCM before they are saved to sync storage."
+          },
+          {
+            "title": "Snapshots and undo",
+            "description": "A snapshot of your bookmarks is taken before a run, so you can restore it."
+          },
+          {
+            "title": "Learns from your moves",
+            "description": "Bookmarks you move by hand are saved as corrections, up to 1,000."
+          },
+          {
+            "title": "Fresh titles",
+            "description": "Stale bookmark titles are replaced with the title of a matching open tab or the live page."
+          },
+          {
+            "title": "Cleanup tools",
+            "description": "Delete empty folders, remove duplicate URLs, move everything back to the Bookmarks Bar, and export the folder layout as JSON."
+          },
+          {
+            "title": "Insights and analytics",
+            "description": "Folder insights, analytics and model comparison pages, with JSON and CSV export."
+          },
+          {
+            "title": "Survives restarts",
+            "description": "Run state is saved after each batch, so a long run goes on after a service worker restart."
+          }
+        ],
+        "sourceFolder": "extension"
+      }
+    },
+    {
+      "slug": "youtube-ai-navigator",
+      "name": "YouTube AI Navigator",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/youtube-ai-navigator-bs-ext",
+      "summary": "A Manifest V3 browser extension that adds a panel to YouTube watch pages with Google Gemini summaries, smart segments, an interactive transcript, chat about the video, comment analysis and SponsorBlock skipping. You bring your own Gemini API key.",
+      "path": "extensions/youtube-ai-navigator-bs-ext",
+      "license": "MIT",
+      "install": {
+        "notes": "The main branch of the repository has no source files right now. The full source is in commit d10d6b7. After you clone the repository, run: git checkout d10d6b7. Then load the extension folder."
+      },
+      "docsDir": "docs/youtube-ai-navigator",
+      "legal": {
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/youtube-ai-navigator-bs-ext/issues",
+        "dataCollected": [
+          {
+            "data": "Video ID, title, description, channel and other metadata from YouTube watch pages",
+            "purpose": "To make summaries and segments, and to look up extra context."
+          },
+          {
+            "data": "Captions, transcripts and comments shown on the page",
+            "purpose": "To show the transcript, and to summarize and analyze the video and its comments."
+          },
+          {
+            "data": "The audio stream of the video, only when the Speech-to-Text transcript method runs",
+            "purpose": "To transcribe a video that has no transcript."
+          },
+          {
+            "data": "Chat questions you type",
+            "purpose": "To answer questions about the current video."
+          },
+          {
+            "data": "Your Gemini API key and the optional keys you enter (TMDB, Twitch for IGDB, NewsData, Google Fact Check)",
+            "purpose": "To call those services."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Your Gemini API key",
+            "location": "The extension's local storage on your device (chrome.storage.local)"
+          },
+          {
+            "data": "Settings, feature switches, custom prompts and optional API keys",
+            "location": "The extension's sync storage (chrome.storage.sync). Your browser vendor syncs it across your signed-in devices."
+          },
+          {
+            "data": "Cached analyses, transcripts, comments and chat messages",
+            "location": "The extension's local storage on your device (chrome.storage.local)"
+          },
+          {
+            "data": "A history of analyzed videos, up to 100 entries",
+            "location": "The extension's local storage on your device (chrome.storage.local)"
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "Video metadata, transcripts, comments, chat questions and, for Speech-to-Text, the audio, with your API key",
+            "recipient": "Google Gemini API (generativelanguage.googleapis.com)",
+            "purpose": "To make summaries, segments, chat answers and transcripts."
+          },
+          {
+            "data": "A hash prefix of the video ID",
+            "recipient": "SponsorBlock (sponsor.ajay.app)",
+            "purpose": "To get community segments such as sponsors."
+          },
+          {
+            "data": "The video ID",
+            "recipient": "DeArrow (sponsor.ajay.app, dearrow-thumb.ajay.app)",
+            "purpose": "To get community titles and thumbnails."
+          },
+          {
+            "data": "The video title, channel or keywords, depending on the video category",
+            "recipient": "The enrichment services that are switched on: Wikidata, Datamuse, MusicBrainz, Genius, OpenLibrary, Semantic Scholar, Open-Meteo, TMDB, IGDB, NewsData and Google Fact Check",
+            "purpose": "To add context to the analysis."
+          },
+          {
+            "data": "Requests for video data and, for Speech-to-Text, the audio stream",
+            "recipient": "YouTube",
+            "purpose": "To read transcripts, video details and audio."
+          },
+          {
+            "data": "A font request when you open the options or setup pages",
+            "recipient": "Google Fonts (fonts.googleapis.com)",
+            "purpose": "To load the page fonts."
+          }
+        ],
+        "retention": "Cached analyses last 24 hours by default (you can set 1 to 168 hours). History keeps up to 100 videos by default. Settings, keys, cache and history stay until you clear them in the extension or remove it. Data sent to Gemini and the other services is kept under each service's own policy.",
+        "permissions": [
+          {
+            "name": "storage",
+            "reason": "Saves settings, API keys, cached analyses, transcripts, comments, chat and history."
+          },
+          {
+            "name": "cookies",
+            "reason": "Declared in the manifest, but no code in the source uses the cookies API."
+          },
+          {
+            "name": "*://*/*",
+            "reason": "Lets the service worker call YouTube, Gemini, SponsorBlock, DeArrow and the enrichment services. These are the only hosts the code calls."
+          }
+        ],
+        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json and the source in commit d10d6b7, because the current main branch holds only documentation. An Enable Telemetry switch exists in the advanced settings. It is off by default, and no telemetry code is connected to it. The content script runs only on www.youtube.com, in the top frame. No data goes to the extension author."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "AI summaries",
+            "description": "A summary of the current video with key insights and questions, made by Gemini with your own key."
+          },
+          {
+            "title": "Smart segments",
+            "description": "Gemini and a rule engine label parts of the video, such as sponsor, intro, outro and filler, with markers on the progress bar."
+          },
+          {
+            "title": "Skip or speed up",
+            "description": "For each segment category, choose Ignore, Skip or Speed Up (up to 16x). Off by default."
+          },
+          {
+            "title": "SponsorBlock",
+            "description": "Community segments come from SponsorBlock, looked up by a hash prefix of the video ID."
+          },
+          {
+            "title": "Interactive transcript",
+            "description": "Read from YouTube's transcript panel, Genius lyrics or Gemini speech-to-text. Click a line to jump there."
+          },
+          {
+            "title": "Chat about the video",
+            "description": "Ask questions about the current video. Chat messages are saved per video."
+          },
+          {
+            "title": "Comment analysis",
+            "description": "Reads comments from the page and summarizes them with Gemini."
+          },
+          {
+            "title": "Extra context",
+            "description": "Optional data from Wikidata, MusicBrainz, OpenLibrary, Open-Meteo, Semantic Scholar, Datamuse and Genius. TMDB, IGDB, NewsData and Google Fact Check need your own keys."
+          },
+          {
+            "title": "History and cache",
+            "description": "Analyses are cached for 24 hours by default. The history page lets you search, export, import and delete saved videos."
+          },
+          {
+            "title": "Popup, setup guide and options",
+            "description": "A popup for quick actions, a 4-step setup guide on first install and an options page with 15 sections."
+          }
+        ],
+        "sourceFolder": "extension"
+      }
+    },
+    {
+      "slug": "voxbridge",
+      "name": "VoxBridge",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/VoxBridge-bs-ext",
+      "summary": "Planned: a browser extension for local-first video dubbing in Microsoft Edge and Firefox, with no paid inference APIs. It is not usable yet. The repository holds only documentation, with no manifest, source code or build.",
+      "path": "extensions/VoxBridge-bs-ext",
+      "license": "needs review",
+      "install": {
+        "notes": "There is nothing to install yet. The repository has no manifest.json, no package.json and no source code. Watch the repository on GitHub to hear about the first release."
+      },
+      "docsDir": "docs/voxbridge",
+      "legal": {
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/VoxBridge-bs-ext/issues",
+        "dataCollected": [],
+        "dataStored": [],
+        "dataSent": [],
+        "retention": "No data is kept, because the extension has no code yet.",
+        "permissions": [],
+        "notes": "VoxBridge does not exist as an extension yet. The repository tracks only Markdown files and a lint config (checked 2026-12-10). This policy will be rewritten from the code when the first version lands."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "Planned: dub videos in the browser",
+            "description": "The project goal is video dubbing inside the browser."
+          },
+          {
+            "title": "Planned: local-first",
+            "description": "The work is meant to run on your own device."
+          },
+          {
+            "title": "Planned: no paid inference APIs",
+            "description": "The project scope rules out paid AI services."
+          },
+          {
+            "title": "Planned: Edge and Firefox",
+            "description": "The target browsers are Microsoft Edge and Firefox."
+          }
+        ],
+        "manualInstall": false
       }
     }
   ]

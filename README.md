@@ -1,24 +1,43 @@
 # browser-extensions
 
-A placeholder repository for browser extensions.
+The umbrella repository for browser extensions by chirag127. It holds one combined project site, built with [project-pages](https://github.com/chirag127/project-pages) and the default Astro Starlight look.
 
-## Status
+Site: <https://browser-extensions-buj.pages.dev>
 
-[VERIFIED 2026-12-07] The history contains only an initial commit and documentation commits. The repository holds only this README and an `okf/` knowledge bundle: no source code, manifest, package file, tests or scripts yet.
+## Extensions
 
-## Install, run and test
+Each extension lives in its own repository, added here as a submodule under `extensions/`.
 
-There is nothing to install, run or test yet. Clone it with:
+| Extension | Repository | State |
+| --- | --- | --- |
+| BookmarkMind | [bookmark-mind-bs-ext](https://github.com/chirag127/bookmark-mind-bs-ext) | Version 1.2.0. Not in a store yet. Prerelease ZIP on GitHub Releases. |
+| YouTube AI Navigator | [youtube-ai-navigator-bs-ext](https://github.com/chirag127/youtube-ai-navigator-bs-ext) | Version 2.0.0. Not in a store yet. Load from source. |
+| VoxBridge | [VoxBridge-bs-ext](https://github.com/chirag127/VoxBridge-bs-ext) | Planned. Documentation only. |
+
+The main branches of BookmarkMind and YouTube AI Navigator hold only documentation right now. Their submodules are pinned to the last commits with the full source (`e055f1c` and `d10d6b7`), so the site reads the real manifests.
+
+## Layout
+
+- `site/site.config.json`: projects, summaries, features, privacy and terms data.
+- `site/screenshots/`: screenshots shown on the site.
+- `docs/<project>/`: extra guide pages for each project.
+- `extensions/`: the extension repositories as submodules.
+- `.github/workflows/site.yml`: builds and deploys the site to Cloudflare Pages.
+- `okf/`: the OKF knowledge bundle. Start at `okf/index.md`.
+
+## Build the site locally
+
+From a checkout of project-pages next to this repository:
 
 ```sh
-git clone https://github.com/chirag127/browser-extensions.git
+git submodule update --init
+node bin/build-site.ts --repo ../browser-extensions --config ../browser-extensions/site/site.config.json --out dist --strict-links
 ```
 
-## Configuration
+Healthy output ends with `All internal links are valid.` and `Built 3 projects, 48 project pages`.
 
-None. There are no config files.
+## Add an extension
 
-## Project layout
-
-- `README.md`: this file.
-- `okf/`: the OKF v0.3 knowledge bundle. Start at `okf/index.md`.
+1. `git submodule add -b main https://github.com/chirag127/<repo>.git extensions/<repo>`
+2. Add a project to `site/site.config.json` with `"path": "extensions/<repo>"`. Write every fact from the extension's manifest and source.
+3. Push to `main`. The site workflow deploys it.

@@ -1,0 +1,12 @@
+[submodule "extensions/bookmark-mind-bs-ext"]
+	path = extensions/bookmark-mind-bs-ext
+	url = https://github.com/chirag127/bookmark-mind-bs-ext.git
+	branch = main
+[submodule "extensions/youtube-ai-navigator-bs-ext"]
+	path = extensions/youtube-ai-navigator-bs-ext
+	url = https://github.com/chirag127/youtube-ai-navigator-bs-ext.git
+	branch = main
+[submodule "extensions/VoxBridge-bs-ext"]
+	path = extensions/VoxBridge-bs-ext
+	url = https://github.com/chirag127/VoxBridge-bs-ext.git
+	branch = main
