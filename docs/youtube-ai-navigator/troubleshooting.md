@@ -12,7 +12,7 @@ description: Common YouTube AI Navigator problems and how to fix them.
 
 ## Load unpacked fails, or the folder has no manifest
 
-The main branch has no source files. Run `git checkout d10d6b7` and select the `extension` folder, not the repository root.
+Select the `extension` folder, not the repository root. If the folder is missing, pull the latest `main`: the source was restored there on 2026-12-10.
 
 ## The popup says "Not configured"
 

@@ -199,7 +199,7 @@
       "path": "extensions/youtube-ai-navigator-bs-ext",
       "license": "MIT",
       "install": {
-        "notes": "The main branch of the repository has no source files right now. The full source is in commit d10d6b7. After you clone the repository, run: git checkout d10d6b7. Then load the extension folder."
+        "notes": "Clone the repository and load the extension folder with Load unpacked. There is no release ZIP yet."
       },
       "docsDir": "docs/youtube-ai-navigator",
       "legal": {
@@ -292,7 +292,7 @@
             "reason": "Lets the service worker call YouTube, Gemini, SponsorBlock, DeArrow and the enrichment services. These are the only hosts the code calls."
           }
         ],
-        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json and the source in commit d10d6b7, because the current main branch holds only documentation. An Enable Telemetry switch exists in the advanced settings. It is off by default, and no telemetry code is connected to it. The content script runs only on www.youtube.com, in the top frame. No data goes to the extension author."
+        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json and the source in commit d10d6b7, which was restored on main on 2026-12-10 with only lint fixes and a new homepage_url. An Enable Telemetry switch exists in the advanced settings. It is off by default, and no telemetry code is connected to it. The content script runs only on www.youtube.com, in the top frame. No data goes to the extension author."
       },
       "details": {
         "features": [

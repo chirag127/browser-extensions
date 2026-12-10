@@ -7,9 +7,9 @@ description: Common questions about YouTube AI Navigator, answered from its sour
 
 No. The project README says the listing is pending. Load it from source. See the install page.
 
-## Why does the repository look empty?
+## Why did the repository look empty?
 
-A later commit removed the source files from the main branch. The full source is in commit `d10d6b7`. Run `git checkout d10d6b7` in your clone and load the `extension` folder.
+A commit in November 2026 removed the source files from the main branch by mistake. They were restored on 2026-12-10. Pull the latest `main` and load the `extension` folder.
 
 ## Do I need to pay?
 

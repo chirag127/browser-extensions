@@ -14,7 +14,7 @@ verified: 2026-12-10
 git submodule update --init
 ```
 
-Healthy output: three submodules under `extensions/`, at the bookmark-mind `main` commit, `d10d6b7` (youtube-ai-navigator) and the VoxBridge `main` commit.
+Healthy output: three submodules under `extensions/`, each at its repo's `main` commit (bookmark-mind, youtube-ai-navigator and VoxBridge).
 
 ## Build the site
 
@@ -24,7 +24,7 @@ Run from a project-pages checkout (`npm ci` first):
 node bin/build-site.ts --repo ../browser-extensions --config ../browser-extensions/site/site.config.json --out dist --strict-links
 ```
 
-Healthy output (verified 2026-12-10): `All internal links are valid.`, then `Built 4 projects, 61 project pages`. Set `GITHUB_TOKEN` to add GitHub releases and open issues.
+Healthy output (verified 2026-12-10): `All internal links are valid.`, then `Built 4 projects, 60 project pages`. Set `GITHUB_TOKEN` to add GitHub releases and open issues.
 
 ## Deploy
 

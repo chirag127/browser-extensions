@@ -12,10 +12,7 @@ This guide used to live in the separate Installation-Instructions repository. It
    ```sh
    git clone https://github.com/chirag127/youtube-ai-navigator-bs-ext.git
    cd youtube-ai-navigator-bs-ext
-   git checkout d10d6b7
    ```
-
-   The main branch has no source files right now. Commit `d10d6b7` holds the full source.
 
 2. Open `chrome://extensions` in Chrome, or `edge://extensions` in Edge.
 3. Turn on **Developer mode**.

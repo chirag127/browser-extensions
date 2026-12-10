@@ -15,7 +15,7 @@ Most extensions live in their own repositories as submodules under `extensions/`
 | VoxBridge | [VoxBridge-bs-ext](https://github.com/chirag127/VoxBridge-bs-ext) | Planned. Documentation only. |
 | Gitanest | [extensions/gitanest](extensions/gitanest) (merged from `chirag127/Gitanest`) | Version 1.0.0. Not in a store yet. Load from source. |
 
-BookmarkMind's `main` branch holds the full source again. The `main` branch of YouTube AI Navigator holds only documentation right now, so its submodule is pinned to `d10d6b7`, the last commit with the full source, and the site reads the real manifest.
+The `main` branches of BookmarkMind and YouTube AI Navigator hold the full source again (restored 2026-12-10), and their submodules follow `main`, so the site reads the real manifests.
 
 ## Layout
 
@@ -35,7 +35,7 @@ git submodule update --init
 node bin/build-site.ts --repo ../browser-extensions --config ../browser-extensions/site/site.config.json --out dist --strict-links
 ```
 
-Healthy output ends with `All internal links are valid.` and `Built 4 projects, 61 project pages`.
+Healthy output ends with `All internal links are valid.` and `Built 4 projects, 60 project pages`.
 
 ## Add an extension
 

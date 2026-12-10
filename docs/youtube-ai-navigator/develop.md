@@ -10,7 +10,6 @@ The extension has no build step. The `extension` folder loads as is.
 ```sh
 git clone https://github.com/chirag127/youtube-ai-navigator-bs-ext.git
 cd youtube-ai-navigator-bs-ext
-git checkout d10d6b7
 ```
 
 ## Commands
@@ -18,7 +17,7 @@ git checkout d10d6b7
 The scripts come from `package.json`:
 
 ```sh
-npm install
+npm ci
 npm test             # Vitest with jsdom
 npm run test:watch   # Vitest in watch mode
 npm run lint         # ESLint on extension/**/*.js

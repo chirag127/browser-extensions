@@ -23,7 +23,7 @@ verified: 2026-12-10
 ## Pinned submodules
 
 - bookmark-mind-bs-ext follows `main` again. Its source was restored on `main` in `de9ccd1` (2026-12-10); the `extension/` folder is identical to `e055f1c`, so the privacy data still holds.
-- youtube-ai-navigator-bs-ext is pinned to `d10d6b7` (2026-08-13), for the same reason (source removed in `022f7d3`).
+- youtube-ai-navigator-bs-ext follows `main` again. Its source was restored on `main` in `3211be8` (2026-12-10) from `d10d6b7`. The `extension/` folder differs from `d10d6b7` only by lint fixes (dead duplicate config keys, an unused variable) and `homepage_url` pointing to this site, so the privacy data still holds.
 - VoxBridge-bs-ext follows `main`. It is documentation only.
 
 When an extension's source is restored on its `main`, move the submodule to that commit and recheck the privacy data.
