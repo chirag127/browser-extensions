@@ -347,7 +347,7 @@
       "repoUrl": "https://github.com/chirag127/VoxBridge-bs-ext",
       "summary": "Planned: a browser extension for local-first video dubbing in Microsoft Edge and Firefox, with no paid inference APIs. It is not usable yet. The repository holds only documentation, with no manifest, source code or build.",
       "path": "extensions/VoxBridge-bs-ext",
-      "license": "needs review",
+      "license": "MIT",
       "install": {
         "notes": "There is nothing to install yet. The repository has no manifest.json, no package.json and no source code. Watch the repository on GitHub to hear about the first release."
       },
