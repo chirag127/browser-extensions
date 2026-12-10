@@ -18,3 +18,4 @@ Repository-local durable knowledge lives in this plain Markdown bundle.
 
 - [Architecture](architecture.md): what the repo holds: the site config, docs and extension submodules.
 - [Commands](commands.md): site build and deploy commands.
+- [Decisions](decisions.md): umbrella site, submodule layout, merges and privacy-policy rules.

@@ -437,6 +437,437 @@
         ],
         "sourceFolder": "extensions/gitanest"
       }
+    },
+    {
+      "slug": "chronokeep",
+      "name": "ChronoKeep",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/chronokeep-bs-ext",
+      "summary": "A Manifest V3 browser extension that asks the Internet Archive's Wayback Machine to save a copy of every page you open, with an ignore list and a history of the last 100 saves. It has no account and no server of its own. The repository is archived (read-only).",
+      "path": "extensions/chronokeep-bs-ext",
+      "license": "MIT",
+      "install": {
+        "url": "https://github.com/chirag127/chronokeep-bs-ext/releases/download/v1.0.0/chronokeep.zip",
+        "notes": "The Download button gets chronokeep.zip from the v1.0.0 GitHub release (2026-07-29). In that ZIP the manifest is in extension/extension/, so select that inner folder with Load unpacked. From a clone of the repository, select the extension folder."
+      },
+      "legal": {
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/browser-extensions/issues",
+        "dataCollected": [
+          {
+            "data": "The URL of every page that finishes loading in a tab",
+            "purpose": "To ask the Wayback Machine to save that page, unless the extension is paused or the URL matches the ignore list."
+          },
+          {
+            "data": "The ignore patterns and settings you enter",
+            "purpose": "To skip sites you do not want saved, and to set the delay before a save."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "The on or off switch, the save delay (1 second by default) and the ignore list",
+            "location": "The extension's sync storage (chrome.storage.sync). Your browser vendor syncs it across your signed-in devices. An ignore list too big for sync storage is kept in local storage instead."
+          },
+          {
+            "data": "A history of the last 100 saves: page URL, Wayback link, time and result",
+            "location": "The extension's local storage on your device (chrome.storage.local)"
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "The URL of each page you visit, as a request to web.archive.org/save/",
+            "recipient": "The Internet Archive's Wayback Machine (web.archive.org)",
+            "purpose": "To save a copy of the page. The Wayback Machine fetches the page itself, and saved copies are public."
+          }
+        ],
+        "retention": "Settings and the ignore list stay until you change them or remove the extension. The history keeps the newest 100 entries and can be cleared on the options page. Copies saved by the Wayback Machine are kept under the Internet Archive's own policy.",
+        "permissions": [
+          {
+            "name": "tabs",
+            "reason": "Reads the URL of a tab when a page finishes loading, so the page can be sent for saving."
+          },
+          {
+            "name": "storage",
+            "reason": "Saves the settings, the ignore list and the save history."
+          },
+          {
+            "name": "https://web.archive.org/*",
+            "reason": "Sends save requests to the Wayback Machine. This is the only host the code calls."
+          }
+        ],
+        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json, background.js and storage.js in commit 871b8b2. Saving is on by default. The default ignore list skips localhost, 127.0.0.1, mail.google.com, gmail.com, outlook.live.com, paypal.com, stripe.com and any URL that contains online-banking, bank or account. Internal pages (chrome://, edge://, about:, file:// and data: URLs) are never sent. The source has no analytics, ads or tracking code."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "Saves every page you visit",
+            "description": "When a page finishes loading, ChronoKeep asks the Wayback Machine to save it, after a short delay."
+          },
+          {
+            "title": "Ignore list",
+            "description": "Skip sites by host name or URL text. A default list skips mail, banking and payment sites."
+          },
+          {
+            "title": "Save history",
+            "description": "The popup and options page list the last 100 saves with a link to each Wayback copy."
+          },
+          {
+            "title": "Pause any time",
+            "description": "Turn saving off and on from the popup."
+          },
+          {
+            "title": "Synced settings",
+            "description": "Settings and the ignore list follow you through your browser's sync."
+          }
+        ],
+        "sourceFolder": "extension"
+      }
+    },
+    {
+      "slug": "peekinsight",
+      "name": "PeekInsight",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/peekinsight-bs-ext",
+      "summary": "A Manifest V3 browser extension that shows a preview card with the page title, image, description and a short AI summary when you hover over a link. It uses Pollinations by default with no API key, or OpenRouter, Google Gemini or any OpenAI-compatible endpoint with your own key. The repository is archived (read-only).",
+      "path": "extensions/peekinsight-bs-ext",
+      "license": "MIT",
+      "install": {
+        "notes": "There is no release ZIP. Clone the repository and load the extension folder with Load unpacked."
+      },
+      "legal": {
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/browser-extensions/issues",
+        "dataCollected": [
+          {
+            "data": "The URL of a link you hover over for longer than the hover delay (0.5 seconds by default)",
+            "purpose": "To fetch that page and make a preview."
+          },
+          {
+            "data": "The HTML of the linked page, fetched without your cookies",
+            "purpose": "To read its title, description, image and text for the preview and summary."
+          },
+          {
+            "data": "The URL of the current tab when you open the popup",
+            "purpose": "To show a summary of the page you are on."
+          },
+          {
+            "data": "The provider, API key, custom endpoint and settings you enter",
+            "purpose": "To call the AI provider you choose."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Settings, the chosen provider, the custom endpoint URL and your API key (not encrypted)",
+            "location": "The extension's sync storage (chrome.storage.sync). Your browser vendor syncs it across your signed-in devices."
+          },
+          {
+            "data": "Previews of recently hovered links",
+            "location": "Memory only, for up to 30 minutes in the service worker and for the life of the tab in the page. Nothing is written to disk."
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "A plain GET request to each link you hover over (8 second timeout, no cookies)",
+            "recipient": "The website the link points to",
+            "purpose": "To read the page for the preview."
+          },
+          {
+            "data": "The link URL and the first 4,000 characters of the page text, plus your API key for providers that need one",
+            "recipient": "The AI provider you pick: Pollinations (text.pollinations.ai, the default, no key), OpenRouter, Google Gemini or your custom endpoint",
+            "purpose": "To write a 2 to 3 sentence summary. Turn AI summaries off in the popup or options to stop this."
+          }
+        ],
+        "retention": "Settings and your API key stay in sync storage until you change them or remove the extension. Previews are kept in memory only, for up to 30 minutes. Data sent to an AI provider or to a website is kept under that party's own policy.",
+        "permissions": [
+          {
+            "name": "storage",
+            "reason": "Saves settings, the chosen provider and your API key."
+          },
+          {
+            "name": "tabs",
+            "reason": "Reads the URL of the current tab when you open the popup, to summarize it."
+          },
+          {
+            "name": "activeTab",
+            "reason": "Declared in the manifest, but no code in the source needs it."
+          },
+          {
+            "name": "scripting",
+            "reason": "Declared in the manifest, but the source has no chrome.scripting call."
+          },
+          {
+            "name": "<all_urls>",
+            "reason": "Runs the hover script on every page, fetches the linked pages and calls the AI provider you pick."
+          }
+        ],
+        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json, background.js, content.js, ai-providers.js, popup.js and options.js in commit e64b064. Previews and AI summaries are on by default, and the default provider (Pollinations) needs no key, so hovered page text goes to Pollinations unless you change the settings. The Gemini key is sent in the request URL. The source has no analytics, ads or tracking code, and no data goes to the extension author."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "Link previews on hover",
+            "description": "Hover over a link to see the page title, description and image in a card."
+          },
+          {
+            "title": "Short AI summary",
+            "description": "A 2 to 3 sentence summary of the linked page, made from its first 4,000 characters of text."
+          },
+          {
+            "title": "Works without a key",
+            "description": "Uses Pollinations by default. OpenRouter, Google Gemini or any OpenAI-compatible endpoint work with your own key."
+          },
+          {
+            "title": "Summary of the current page",
+            "description": "Open the popup to see a summary of the page you are on."
+          },
+          {
+            "title": "Your choice of delay",
+            "description": "Pick a hover delay of 0.3, 0.5 or 1 second, and turn previews or AI summaries off at any time."
+          }
+        ],
+        "sourceFolder": "extension"
+      }
+    },
+    {
+      "slug": "zenfocus",
+      "name": "ZenFocus",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/zenfocus-bs-ext",
+      "summary": "A small Manifest V3 browser extension with a Pomodoro timer and a task list in its popup. You set the session length from 1 to 60 minutes, and a notification tells you when it ends. It has no server and sends nothing over the network. Its manifest calls it Suave pomodoro. The repository is archived (read-only).",
+      "path": "extensions/zenfocus-bs-ext",
+      "license": "MIT",
+      "install": {
+        "url": "https://github.com/chirag127/zenfocus-bs-ext/releases/download/v1.0.0/zenfocus.zip",
+        "notes": "The Download button gets zenfocus.zip from the v1.0.0 GitHub release (2026-07-28). Unzip it and select the unzipped folder, which holds manifest.json, with Load unpacked. From a clone of the repository, select the extension folder."
+      },
+      "legal": {
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/browser-extensions/issues",
+        "dataCollected": [
+          {
+            "data": "The tasks you type",
+            "purpose": "To show your task list in the popup."
+          },
+          {
+            "data": "The session length you pick and the timer state",
+            "purpose": "To run the timer and tell you when a session ends."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Your task list",
+            "location": "The extension's sync storage (chrome.storage.sync). Your browser vendor syncs it across your signed-in devices."
+          },
+          {
+            "data": "The timer count, whether it is running and the session length (25 minutes by default)",
+            "location": "The extension's local storage on your device (chrome.storage.local)"
+          }
+        ],
+        "dataSent": [],
+        "retention": "Tasks stay until you delete them or remove the extension. The timer state stays in local storage until you remove the extension.",
+        "permissions": [
+          {
+            "name": "storage",
+            "reason": "Saves your tasks, the timer state and the session length."
+          },
+          {
+            "name": "alarms",
+            "reason": "Ticks the timer once a second from the service worker."
+          },
+          {
+            "name": "notifications",
+            "reason": "Shows a notification when a session ends."
+          }
+        ],
+        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json, background.js, popup/popup.js and options/options.js in commit 0303b3e. The extension asks for no host access, has no content scripts and makes no network requests. The source has no analytics, ads or tracking code."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "Pomodoro timer",
+            "description": "Start, pause and reset a focus timer from the popup. The timer keeps running when the popup is closed."
+          },
+          {
+            "title": "Your session length",
+            "description": "Set a session from 1 to 60 minutes on the options page. The default is 25 minutes."
+          },
+          {
+            "title": "End-of-session notification",
+            "description": "A notification tells you when the time is up."
+          },
+          {
+            "title": "Task list",
+            "description": "Add, edit and delete tasks in the popup. The list syncs through your browser."
+          },
+          {
+            "title": "Offline",
+            "description": "No account, no server and no network requests."
+          }
+        ],
+        "sourceFolder": "extension"
+      }
+    },
+    {
+      "slug": "ghosttyper",
+      "name": "GhostTyper",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/ghosttyper-bs-ext",
+      "summary": "A Manifest V3 browser extension that suggests the next words in grey as you type in text fields, and you press Tab or the Right Arrow key to accept them. It uses Pollinations by default with no API key, or Groq, Cerebras, Google Gemini, OpenRouter, Mistral or any OpenAI-compatible endpoint. The repository is archived (read-only).",
+      "path": "extensions/ghosttyper-bs-ext",
+      "license": "MIT",
+      "install": {
+        "url": "https://github.com/chirag127/ghosttyper-bs-ext/releases/download/v2.0.0/ghosttyper.zip",
+        "notes": "The Download button gets ghosttyper.zip from the v2.0.0 GitHub release (2026-07-30). Unzip it and select the unzipped folder, which holds manifest.json, with Load unpacked. From a clone of the repository, select the extension folder."
+      },
+      "legal": {
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/browser-extensions/issues",
+        "dataCollected": [
+          {
+            "data": "The text before the cursor in the text field you are typing in: text, search, email, URL, phone and number inputs, text areas and editable page areas",
+            "purpose": "To ask the AI provider for a suggestion. It runs when the current line has 3 to 240 characters, 150 milliseconds after you stop typing."
+          },
+          {
+            "data": "The provider, API key, model, custom endpoint, excluded sites and settings you enter",
+            "purpose": "To call the AI provider you choose, and to stay off the sites you list."
+          }
+        ],
+        "dataStored": [
+          {
+            "data": "Settings, the chosen provider and model, the custom endpoint URL, the excluded-site list and your API key (not encrypted)",
+            "location": "The extension's local storage on your device (chrome.storage.local)"
+          },
+          {
+            "data": "The last 64 suggestions, keyed by the text before the cursor",
+            "location": "Memory only, in the service worker. Nothing is written to disk."
+          }
+        ],
+        "dataSent": [
+          {
+            "data": "The text before the cursor in the field you are typing in, plus your API key for providers that need one",
+            "recipient": "The AI provider you pick: Pollinations (text.pollinations.ai, the default, no key), Groq, Cerebras, Google Gemini, OpenRouter, Mistral or your custom endpoint",
+            "purpose": "To get a short continuation of what you are writing."
+          }
+        ],
+        "retention": "Settings and your API key stay in local storage until you change them, reset them or remove the extension. Suggestions are kept in memory only, until the service worker stops. Data sent to an AI provider is kept under that provider's own policy.",
+        "permissions": [
+          {
+            "name": "storage",
+            "reason": "Saves settings, the chosen provider and your API key."
+          },
+          {
+            "name": "activeTab",
+            "reason": "Declared in the manifest, but no code in the source needs it."
+          },
+          {
+            "name": "scripting",
+            "reason": "Declared in the manifest, but the source has no chrome.scripting call."
+          },
+          {
+            "name": "*://*/*",
+            "reason": "Runs the typing script on every page and calls the AI provider you pick, including a custom endpoint at any address."
+          },
+          {
+            "name": "https://text.pollinations.ai/*",
+            "reason": "Calls Pollinations, the default provider."
+          },
+          {
+            "name": "https://api.groq.com/*",
+            "reason": "Calls Groq when you pick it."
+          },
+          {
+            "name": "https://api.cerebras.ai/*",
+            "reason": "Calls Cerebras when you pick it."
+          },
+          {
+            "name": "https://generativelanguage.googleapis.com/*",
+            "reason": "Calls Google Gemini when you pick it."
+          },
+          {
+            "name": "https://openrouter.ai/*",
+            "reason": "Calls OpenRouter when you pick it."
+          },
+          {
+            "name": "https://api.mistral.ai/*",
+            "reason": "Calls Mistral when you pick it."
+          }
+        ],
+        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json and the scripts in extension/js/ in commit bdc6d09. Suggestions are on by default, and the default provider (Pollinations) needs no key, so typed text goes to Pollinations unless you change the settings or exclude the site. Password and hidden inputs, credit card autocomplete fields and fields whose name or id contains card, cvv, cvc, ccnum or credit are skipped. Email inputs are not skipped. The text sent is everything before the cursor in the field, not only the current line. The source has no analytics, ads or tracking code, and no data goes to the extension author."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "Inline suggestions",
+            "description": "Grey ghost text shows the next words as you type in inputs, text areas and editable areas."
+          },
+          {
+            "title": "Tab to accept",
+            "description": "Press Tab or the Right Arrow key to accept a suggestion. Keep typing to ignore it."
+          },
+          {
+            "title": "7 provider choices",
+            "description": "Pollinations works without a key. Groq, Cerebras, Google Gemini, OpenRouter, Mistral or any OpenAI-compatible endpoint work with your own key."
+          },
+          {
+            "title": "Skips sensitive fields",
+            "description": "Password, hidden and credit card fields never get suggestions."
+          },
+          {
+            "title": "Site exclusions",
+            "description": "List sites where GhostTyper stays off."
+          },
+          {
+            "title": "Quiet on errors",
+            "description": "After 3 provider errors in a row on a tab, it stops asking until the provider changes."
+          }
+        ],
+        "sourceFolder": "extension"
+      }
+    },
+    {
+      "slug": "witticismdo",
+      "name": "Witticismdo",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/Witticismdo",
+      "summary": "A tiny browser extension that shows a random joke from icanhazdadjoke.com when you click its toolbar icon. It uses Manifest V2, which Chrome and Edge have phased out, so it may not load there any more. The repository is archived (read-only).",
+      "path": "extensions/Witticismdo",
+      "license": "MIT",
+      "install": {
+        "notes": "There is no release ZIP. Clone the repository and load the repository folder, which holds manifest.json, with Load unpacked. Witticismdo uses Manifest V2. Firefox can load it as a temporary add-on. Recent Chrome and Edge versions may refuse it."
+      },
+      "legal": {
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/browser-extensions/issues",
+        "dataCollected": [],
+        "dataStored": [],
+        "dataSent": [
+          {
+            "data": "A request for one random joke. Your browser also sends the usual request data, such as your IP address and user agent.",
+            "recipient": "icanhazdadjoke.com",
+            "purpose": "To get a joke each time you open the popup."
+          }
+        ],
+        "retention": "The extension keeps no data. It calls no storage API, and the popup forgets the joke when it closes. The joke site keeps request data under its own policy.",
+        "permissions": [
+          {
+            "name": "activeTab",
+            "reason": "Declared in the manifest, but no code in the source uses it."
+          }
+        ],
+        "notes": "This policy was checked on 2026-12-10 against manifest.json and script.js in commit f821615. The extension has no background script, no content scripts and no analytics, ads or tracking code."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "A joke on every click",
+            "description": "Click the toolbar icon to get a new random joke."
+          },
+          {
+            "title": "Nothing to set up",
+            "description": "No settings, no build step, no dependencies and no stored data."
+          }
+        ]
+      }
     }
   ]
 }

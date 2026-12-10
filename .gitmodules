@@ -10,3 +10,23 @@
 	path = extensions/VoxBridge-bs-ext
 	url = https://github.com/chirag127/VoxBridge-bs-ext.git
 	branch = main
+[submodule "extensions/chronokeep-bs-ext"]
+	path = extensions/chronokeep-bs-ext
+	url = https://github.com/chirag127/chronokeep-bs-ext.git
+	branch = main
+[submodule "extensions/peekinsight-bs-ext"]
+	path = extensions/peekinsight-bs-ext
+	url = https://github.com/chirag127/peekinsight-bs-ext.git
+	branch = main
+[submodule "extensions/zenfocus-bs-ext"]
+	path = extensions/zenfocus-bs-ext
+	url = https://github.com/chirag127/zenfocus-bs-ext.git
+	branch = main
+[submodule "extensions/ghosttyper-bs-ext"]
+	path = extensions/ghosttyper-bs-ext
+	url = https://github.com/chirag127/ghosttyper-bs-ext.git
+	branch = main
+[submodule "extensions/Witticismdo"]
+	path = extensions/Witticismdo
+	url = https://github.com/chirag127/Witticismdo.git
+	branch = main

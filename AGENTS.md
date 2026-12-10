@@ -28,8 +28,10 @@ Get the submodules:
 git submodule update --init
 ```
 
-Healthy output: three submodules under `extensions/`, each at its repo's
-`main` commit (bookmark-mind, youtube-ai-navigator and VoxBridge).
+Healthy output: eight submodules under `extensions/`, each at its repo's
+`main` commit (bookmark-mind, youtube-ai-navigator, VoxBridge, chronokeep,
+peekinsight, zenfocus, ghosttyper and Witticismdo). The last five repos are
+archived on GitHub (read-only).
 
 Build the site (from a project-pages checkout next to this repo, after `npm ci`):
 
@@ -41,7 +43,7 @@ Healthy output ends with:
 
 ```text
 All internal links are valid.
-Built 4 projects, 60 project pages
+Built 9 projects, 116 project pages
 ```
 
 Deploy:
