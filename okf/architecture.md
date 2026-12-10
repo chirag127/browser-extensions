@@ -1,6 +1,6 @@
 ---
 type: Architecture
-description: The browser-extensions umbrella repo holds the combined project site and the extension repos as submodules.
+description: The browser-extensions umbrella repo holds the combined project site, extension submodules, and small in-repo extensions.
 tags: [browser-extensions, architecture, site]
 generated: { by: claude-code, at: 2026-12-10 }
 verified: 2026-12-10
@@ -8,12 +8,12 @@ verified: 2026-12-10
 
 # Architecture
 
-[VERIFIED 2026-12-10] The repo holds no extension code of its own. It holds:
+[VERIFIED 2026-12-10] The repo holds:
 
-- `site/site.config.json`: the project-pages config for 3 extensions (BookmarkMind, YouTube AI Navigator, VoxBridge).
+- `site/site.config.json`: the project-pages config for 4 extensions (BookmarkMind, YouTube AI Navigator, VoxBridge, Gitanest).
 - `site/screenshots/bookmark-mind/`: 5 screenshots taken from `docs/cws-assets/` in bookmark-mind-bs-ext commit `e055f1c`.
 - `docs/<slug>/`: extra guide pages, read through each project's `docsDir`.
-- `extensions/<repo>`: submodules. The site reads each manifest, README, file list and commit dates from them.
+- `extensions/<repo>`: extension submodules (BookmarkMind, YouTube AI Navigator, VoxBridge) and small self-contained extensions kept directly in this repo (`extensions/gitanest/`, merged from `chirag127/Gitanest` on 2026-12-10). The site reads each manifest, README, file list and commit dates from them.
 - `.github/workflows/site.yml`: calls `chirag127/project-pages/.github/workflows/deploy-site.yml@main` with `submodules: "true"`.
 
 ## Pinned submodules

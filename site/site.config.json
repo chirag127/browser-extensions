@@ -383,6 +383,60 @@
         ],
         "manualInstall": false
       }
+    },
+    {
+      "slug": "gitanest",
+      "name": "Gitanest",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/browser-extensions",
+      "summary": "A small Manifest V3 browser extension that shows a random Bhagavad Gita verse, with its chapter, verse number and English meaning, each time you click its toolbar icon. It has no settings, stores nothing and has no server of its own.",
+      "path": "extensions/gitanest",
+      "license": "MIT",
+      "install": {
+        "notes": "The extension code is in the extensions/gitanest folder of this repository. There is no build step: load that folder as it is."
+      },
+      "legal": {
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/browser-extensions/issues",
+        "dataCollected": [],
+        "dataStored": [],
+        "dataSent": [
+          {
+            "data": "A request for one verse, by chapter and verse number. Your browser also sends the usual request data, such as your IP address and user agent.",
+            "recipient": "The vedicscriptures verse API (vedicscriptures.github.io)",
+            "purpose": "To get the verse and its English meaning each time you open the popup."
+          }
+        ],
+        "retention": "The extension keeps no data. It calls no storage API, and the popup forgets the verse when it closes. The verse API keeps request data under its own host's policy.",
+        "permissions": [
+          {
+            "name": "https://vedicscriptures.github.io/*",
+            "reason": "Fetches the random verse and its meaning from the vedicscriptures API. This is the only host the code calls."
+          }
+        ],
+        "notes": "This policy was checked on 2026-12-10 against extensions/gitanest/manifest.json and script.js. The extension asks for no API permissions, has no content scripts and has no analytics, ads or tracking code."
+      },
+      "details": {
+        "features": [
+          {
+            "title": "A random verse on every click",
+            "description": "Picks a random chapter from 1 to 18 and a random verse inside it, using the real verse count of each chapter."
+          },
+          {
+            "title": "Verse and meaning",
+            "description": "Shows the chapter and verse number, the Sanskrit verse and its English meaning."
+          },
+          {
+            "title": "Clear error message",
+            "description": "Says so when the verse API cannot be reached, and shows the error."
+          },
+          {
+            "title": "Nothing to set up",
+            "description": "No settings, no build step, no dependencies and no stored data."
+          }
+        ],
+        "sourceFolder": "extensions/gitanest"
+      }
     }
   ]
 }

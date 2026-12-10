@@ -6,13 +6,14 @@ Site: <https://browser-extensions-buj.pages.dev>
 
 ## Extensions
 
-Each extension lives in its own repository, added here as a submodule under `extensions/`.
+Most extensions live in their own repositories as submodules under `extensions/`. Small self-contained extensions live directly under `extensions/<slug>/`.
 
-| Extension | Repository | State |
+| Extension | Source | State |
 | --- | --- | --- |
 | BookmarkMind | [bookmark-mind-bs-ext](https://github.com/chirag127/bookmark-mind-bs-ext) | Version 1.2.0. Not in a store yet. Prerelease ZIP on GitHub Releases. |
 | YouTube AI Navigator | [youtube-ai-navigator-bs-ext](https://github.com/chirag127/youtube-ai-navigator-bs-ext) | Version 2.0.0. Not in a store yet. Load from source. |
 | VoxBridge | [VoxBridge-bs-ext](https://github.com/chirag127/VoxBridge-bs-ext) | Planned. Documentation only. |
+| Gitanest | [extensions/gitanest](extensions/gitanest) (merged from `chirag127/Gitanest`) | Version 1.0.0. Not in a store yet. Load from source. |
 
 The main branches of BookmarkMind and YouTube AI Navigator hold only documentation right now. Their submodules are pinned to the last commits with the full source (`e055f1c` and `d10d6b7`), so the site reads the real manifests.
 
@@ -21,7 +22,7 @@ The main branches of BookmarkMind and YouTube AI Navigator hold only documentati
 - `site/site.config.json`: projects, summaries, features, privacy and terms data.
 - `site/screenshots/`: screenshots shown on the site.
 - `docs/<project>/`: extra guide pages for each project.
-- `extensions/`: the extension repositories as submodules.
+- `extensions/`: extension repositories as submodules, plus small extensions stored directly (such as `extensions/gitanest/`).
 - `.github/workflows/site.yml`: builds and deploys the site to Cloudflare Pages.
 - `okf/`: the OKF knowledge bundle. Start at `okf/index.md`.
 
@@ -34,7 +35,7 @@ git submodule update --init
 node bin/build-site.ts --repo ../browser-extensions --config ../browser-extensions/site/site.config.json --out dist --strict-links
 ```
 
-Healthy output ends with `All internal links are valid.` and `Built 3 projects, 48 project pages`.
+Healthy output ends with `All internal links are valid.` and `Built 4 projects, 59 project pages`.
 
 ## Add an extension
 

@@ -1,9 +1,11 @@
 # browser-extensions
 
-The umbrella repository for browser extensions by chirag127. It holds no
-extension code. It holds one combined project site, built with
+The umbrella repository for browser extensions by chirag127. It holds one
+combined project site, built with
 [project-pages](https://github.com/chirag127/project-pages) (Astro Starlight
-default look), and the extension repositories as submodules.
+default look), the extension repositories as submodules, and small
+self-contained extensions directly under `extensions/<slug>/` (such as
+`extensions/gitanest/`).
 
 Site: <https://browser-extensions-buj.pages.dev>
 
@@ -12,7 +14,8 @@ Site: <https://browser-extensions-buj.pages.dev>
 - `site/site.config.json`: projects, summaries, features, privacy and terms data.
 - `site/screenshots/`: screenshots shown on the site.
 - `docs/<project>/`: extra guide pages, read through each project's `docsDir`.
-- `extensions/<repo>`: extension repositories as submodules.
+- `extensions/<repo>`: extension repositories as submodules, plus small
+  extensions kept directly in-repo (for example `extensions/gitanest/`).
 - `.github/workflows/site.yml`: builds and deploys the site to Cloudflare Pages
   through `chirag127/project-pages/.github/workflows/deploy-site.yml@main`.
 - `okf/`: the knowledge bundle. Start at [okf/index.md](okf/index.md).
@@ -39,7 +42,7 @@ Healthy output ends with:
 
 ```text
 All internal links are valid.
-Built 3 projects, 48 project pages
+Built 4 projects, 59 project pages
 ```
 
 Deploy:
