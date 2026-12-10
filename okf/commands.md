@@ -24,7 +24,7 @@ Run from a project-pages checkout (`npm ci` first):
 node bin/build-site.ts --repo ../browser-extensions --config ../browser-extensions/site/site.config.json --out dist --strict-links
 ```
 
-Healthy output (verified 2026-12-10): `All internal links are valid.`, then `Built 4 projects, 59 project pages`. Set `GITHUB_TOKEN` to add GitHub releases and open issues.
+Healthy output (verified 2026-12-10): `All internal links are valid.`, then `Built 4 projects, 61 project pages`. Set `GITHUB_TOKEN` to add GitHub releases and open issues.
 
 ## Deploy
 

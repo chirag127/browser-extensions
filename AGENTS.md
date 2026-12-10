@@ -42,7 +42,7 @@ Healthy output ends with:
 
 ```text
 All internal links are valid.
-Built 4 projects, 59 project pages
+Built 4 projects, 61 project pages
 ```
 
 Deploy:

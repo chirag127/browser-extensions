@@ -21,7 +21,7 @@ The main branches of BookmarkMind and YouTube AI Navigator hold only documentati
 
 - `site/site.config.json`: projects, summaries, features, privacy and terms data.
 - `site/screenshots/`: screenshots shown on the site.
-- `docs/<project>/`: extra guide pages for each project.
+- `docs/<project>/`: extra guide pages for each project. BookmarkMind and YouTube AI Navigator have an `install-guide.md` with step-by-step install help. It replaces the old Installation-Instructions repository.
 - `extensions/`: extension repositories as submodules, plus small extensions stored directly (such as `extensions/gitanest/`).
 - `.github/workflows/site.yml`: builds and deploys the site to Cloudflare Pages.
 - `okf/`: the OKF knowledge bundle. Start at `okf/index.md`.
@@ -35,7 +35,7 @@ git submodule update --init
 node bin/build-site.ts --repo ../browser-extensions --config ../browser-extensions/site/site.config.json --out dist --strict-links
 ```
 
-Healthy output ends with `All internal links are valid.` and `Built 4 projects, 59 project pages`.
+Healthy output ends with `All internal links are valid.` and `Built 4 projects, 61 project pages`.
 
 ## Add an extension
 

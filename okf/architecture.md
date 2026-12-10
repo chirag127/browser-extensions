@@ -16,6 +16,10 @@ verified: 2026-12-10
 - `extensions/<repo>`: extension submodules (BookmarkMind, YouTube AI Navigator, VoxBridge) and small self-contained extensions kept directly in this repo (`extensions/gitanest/`, merged from `chirag127/Gitanest` on 2026-12-10). The site reads each manifest, README, file list and commit dates from them.
 - `.github/workflows/site.yml`: calls `chirag127/project-pages/.github/workflows/deploy-site.yml@main` with `submodules: "true"`.
 
+## Install guides
+
+[VERIFIED 2026-12-10] `docs/bookmark-mind/install-guide.md` and `docs/youtube-ai-navigator/install-guide.md` hold the step-by-step install help that used to live in the separate `chirag127/Installation-Instructions` repo (its guide text was in commit `29a4bcc`). That repo was merged here and deleted on 2026-12-10 (owner decision, grill round 13, m4). The old Kiwi Browser steps are kept with a note: `kiwibrowser/src` is archived on GitHub. The old "open popup.html as a web page" tip is marked as not working, because both extensions' pages call `chrome.*` APIs.
+
 ## Pinned submodules
 
 - bookmark-mind-bs-ext is pinned to `e055f1c` (2026-08-13), the last commit on `main` with the full source. Later commits removed the source (`a9d6216`).
