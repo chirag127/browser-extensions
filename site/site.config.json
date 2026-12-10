@@ -17,7 +17,7 @@
       "license": "MIT",
       "install": {
         "url": "https://github.com/chirag127/bookmark-mind-bs-ext/releases/download/prerelease/bookmarkmind-v1.2.0.zip",
-        "notes": "The Download button gets the prerelease ZIP of version 1.2.0 from GitHub Releases (built 2026-07-12). Unzip it and select the unzipped folder with Load unpacked. The main branch of the repository has no source files right now. After you clone it, run: git checkout e055f1c. That commit holds the full source, with the extension folder."
+        "notes": "The Download button gets the prerelease ZIP of version 1.2.0 from GitHub Releases (built 2026-07-12). Unzip it and select the unzipped folder with Load unpacked. Or clone the repository and select its extension folder with Load unpacked."
       },
       "screenshots": [
         {
@@ -134,7 +134,7 @@
             "reason": "Calls any OpenAI-compatible endpoint you add, and fetches bookmarked pages to read their titles."
           }
         ],
-        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json and the source in commit e055f1c, because the current main branch holds only documentation. The source has no analytics, ads or tracking code, and the extension has no server of its own."
+        "notes": "This policy was checked on 2026-12-10 against extension/manifest.json and the source in commit e055f1c. The extension folder on main (restored 2026-12-10) is identical. The source has no analytics, ads or tracking code, and the extension has no server of its own."
       },
       "details": {
         "features": [

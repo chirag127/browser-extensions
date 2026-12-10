@@ -10,10 +10,9 @@ The extension has no build step. It is plain JavaScript loaded as is.
 ```sh
 git clone https://github.com/chirag127/bookmark-mind-bs-ext.git
 cd bookmark-mind-bs-ext
-git checkout e055f1c
 ```
 
-The main branch has no source files right now. Commit `e055f1c` holds the full source.
+The `main` branch holds the full source.
 
 ## Commands
 

@@ -15,7 +15,7 @@ Most extensions live in their own repositories as submodules under `extensions/`
 | VoxBridge | [VoxBridge-bs-ext](https://github.com/chirag127/VoxBridge-bs-ext) | Planned. Documentation only. |
 | Gitanest | [extensions/gitanest](extensions/gitanest) (merged from `chirag127/Gitanest`) | Version 1.0.0. Not in a store yet. Load from source. |
 
-The main branches of BookmarkMind and YouTube AI Navigator hold only documentation right now. Their submodules are pinned to the last commits with the full source (`e055f1c` and `d10d6b7`), so the site reads the real manifests.
+BookmarkMind's `main` branch holds the full source again. The `main` branch of YouTube AI Navigator holds only documentation right now, so its submodule is pinned to `d10d6b7`, the last commit with the full source, and the site reads the real manifest.
 
 ## Layout
 

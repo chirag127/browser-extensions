@@ -28,8 +28,8 @@ Get the submodules:
 git submodule update --init
 ```
 
-Healthy output: three submodules under `extensions/`, at `e055f1c`
-(bookmark-mind), `d10d6b7` (youtube-ai-navigator) and the VoxBridge `main`
+Healthy output: three submodules under `extensions/`, at the bookmark-mind
+`main` commit, `d10d6b7` (youtube-ai-navigator) and the VoxBridge `main`
 commit.
 
 Build the site (from a project-pages checkout next to this repo, after `npm ci`):
@@ -59,10 +59,10 @@ link check in the site build is the only check.
 
 ## Constraints
 
-- Do not move the pinned submodules. bookmark-mind-bs-ext stays at `e055f1c`
-  and youtube-ai-navigator-bs-ext at `d10d6b7`, the last commits with full
-  source. Move them only when the source returns on their `main`, then
-  recheck the privacy data.
+- Do not move the pinned youtube-ai-navigator-bs-ext submodule off `d10d6b7`,
+  the last commit with full source. Move it only when the source returns on
+  its `main`, then recheck the privacy data. bookmark-mind-bs-ext follows
+  `main` again (source restored 2026-12-10).
 - Write every privacy, permission and feature fact in `site.config.json` and
   `docs/` from the extension's manifest and source, never from guesses.
 - This repo is public. Keep private paths, hosts and emails out of commits.

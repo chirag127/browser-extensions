@@ -14,7 +14,7 @@ verified: 2026-12-10
 git submodule update --init
 ```
 
-Healthy output: three submodules under `extensions/`, at `e055f1c`, `d10d6b7` and the VoxBridge `main` commit.
+Healthy output: three submodules under `extensions/`, at the bookmark-mind `main` commit, `d10d6b7` (youtube-ai-navigator) and the VoxBridge `main` commit.
 
 ## Build the site
 

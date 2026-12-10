@@ -22,7 +22,7 @@ verified: 2026-12-10
 
 ## Pinned submodules
 
-- bookmark-mind-bs-ext is pinned to `e055f1c` (2026-08-13), the last commit on `main` with the full source. Later commits removed the source (`a9d6216`).
+- bookmark-mind-bs-ext follows `main` again. Its source was restored on `main` in `de9ccd1` (2026-12-10); the `extension/` folder is identical to `e055f1c`, so the privacy data still holds.
 - youtube-ai-navigator-bs-ext is pinned to `d10d6b7` (2026-08-13), for the same reason (source removed in `022f7d3`).
 - VoxBridge-bs-ext follows `main`. It is documentation only.
 

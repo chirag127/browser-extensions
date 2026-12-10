@@ -5,7 +5,7 @@ description: Common BookmarkMind problems and how to fix them.
 
 ## The folder has no manifest.json
 
-The main branch of the repository has no source files right now. Run `git checkout e055f1c` in your clone, or use the prerelease ZIP. Then select the `extension` folder (or the unzipped folder) with **Load unpacked**, not the repository root.
+You picked the wrong folder. Select the `extension` folder (or the unzipped folder) with **Load unpacked**, not the repository root.
 
 ## "No AI providers configured. Open BookmarkMind Options → Add Provider."
 
